@@ -1,9 +1,14 @@
 "use strict"
 
-// importação do css
+// CSS import
 import "./styles/global.css"
 import "./styles/form.css"
 import "./styles/schedule.css"
 
-// importação da lib dayjs
+// dayjs lib import
 import "./libs/dayjs.js"
+
+// JS import
+import "./modules/form/submit.js"
+import "./modules/page-load.js"
+import "./modules/form/date-change.js"
