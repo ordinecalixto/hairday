@@ -5,9 +5,14 @@ import { hoursClick } from "./hours-click.js"
 
 const hours = document.getElementById("hours")
 
-export function hoursLoad ({date}) {
+export function hoursLoad ({date, dailySchedules}) {
   // Primeiro limpa a lista de horários (fizemos isso quando a possibilidade de mudança da data no calendário para futuro)
   hours.innerHTML = ""
+
+  // obtém a lista de horários ocupados.
+  const unavailableHours = dailySchedules.map((schedule) =>
+    dayjs(schedule.when).format("HH:mm")
+  ) 
 
   const opening = openingHours.map((hour) => {
     // recupera somente a hora
@@ -15,11 +20,13 @@ export function hoursLoad ({date}) {
     const [scheduleHour] = hour.split(":")
 
     // adiciona a hora na data e verifica se ela esta no passado
-    const isHourPast = dayjs(date).add(scheduleHour, "hour").isAfter(dayjs())
+    const isHourPast = dayjs(date).add(scheduleHour, "hour").isBefore(dayjs())
+
+    const available = !unavailableHours.includes(hour) && !isHourPast
 
     return{
       hour,
-      available: isHourPast,
+      available
     }
   
   })

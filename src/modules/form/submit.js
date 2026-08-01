@@ -6,6 +6,9 @@
 
 import dayjs from "dayjs"
 
+import {scheduleNew} from "../../services/schedule-new.js"
+import {schedulesDay} from "../schedules/load.js"
+
 const form = document.querySelector("form")
 const selectedDate = document.getElementById("date")
 const clientName = document.getElementById("client")
@@ -17,7 +20,7 @@ const inputToday = dayjs(new Date()).format("YYYY-MM-DD")
 selectedDate.value = inputToday
 selectedDate.min = inputToday
 
-form.onsubmit = (event) => {
+form.onsubmit = async (event) => {
   event.preventDefault()
 
   try {
@@ -41,6 +44,17 @@ form.onsubmit = (event) => {
 
     // Gera um id para o agendamento
     const id = new Date().getTime()
+
+    // realiza os agendamentos
+    await scheduleNew({
+      id, name, when,
+    })
+
+    // Recarrega os agendamentos
+    await schedulesDay()
+
+    // limpa o nome do cliente
+    clientName.value = ""
     
   } catch (error) {
     alert("NÃO FOI POSSÍVEL REALIZAR O AGENDAMENTO")
